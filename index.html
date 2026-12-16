@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Input Kinerja Dosen - LPPM Universitas Raharja</title>
+    <style>
+        :root {
+            --primary: #1e1b4b;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --blue: #2563eb;
+            --emerald: #059669;
+            --amber: #d97706;
+            --purple: #9333ea;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 16px 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .brand p {
+            font-size: 0.78rem;
+            color: #c7d2fe;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #e0e7ff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card-header p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 680px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .col-span-2 { grid-column: span 1; }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .form-group label span.req {
+            color: var(--danger);
+        }
+
+        input[type="text"], input[type="url"], select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--text-main);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s, background 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-danger-sm {
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-box.blue { border-left-color: var(--blue); }
+        .stat-box.emerald { border-left-color: var(--emerald); }
+        .stat-box.amber { border-left-color: var(--amber); }
+        .stat-box.purple { border-left-color: var(--purple); }
+
+        .stat-box .lbl {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .stat-box .val {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 12px 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-Penelitian { background: #dbeafe; color: #1e40af; }
+        .badge-PkM { background: #d1fae5; color: #065f46; }
+        .badge-Publikasi { background: #fef3c7; color: #92400e; }
+        .badge-HKI { background: #f3e8ff; color: #6b21a8; }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .hidden { display: none !important; }
+
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-controls input, .filter-controls select {
+            width: auto;
+            min-width: 180px;
+            padding: 8px 10px;
+            font-size: 0.82rem;
+        }
+
+        .link-bukti {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        .link-bukti:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .card { box-shadow: none; border: none; padding: 0; }
+            table th, table td { border: 1px solid #94a3b8; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar no-print">
+        <div class="navbar-inner">
+            <div class="brand">
+                <h1>PORTAL KINERJA LPPM</h1>
+                <p>Sistem Pelaporan Mandiri Penelitian &amp; Pengabdian Dosen - Universitas Raharja</p>
+            </div>
+            <div class="nav-tabs">
+                <button id="btn-tab-input" class="tab-btn active" onclick="switchView('input')">+ Form Input Dosen</button>
+                <button id="btn-tab-rekap" class="tab-btn" onclick="switchView('rekap')">Rekap &amp; Cetak Laporan</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- VIEW 1: FORM INPUT MANDIRI DOSEN -->
+        <section id="view-input">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Formulir Input Capaian Kinerja Dosen</h2>
+                        <p>Silakan isi data penelitian, pengabdian (PkM), publikasi ilmiah, atau HKI yang telah dilaksanakan.</p>
+                    </div>
+                </div>
+
+                <div id="notifSukses" class="alert-success">
+                    Data kinerja berhasil disimpan! Anda dapat melihat hasilnya pada tab <strong>Rekap &amp; Cetak Laporan</strong>.
+                </div>
+
+                <form id="formKinerjaDosen" onsubmit="submitKinerja(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nama Lengkap &amp; Gelar Dosen (Ketua) <span class="req">*</span></label>
+                            <input type="text" id="namaDosen" placeholder="Contoh: Dedeh Supriyanti, M.Kom." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>NIDN / NIP <span class="req">*</span></label>
+                            <input type="text" id="nidnDosen" placeholder="Contoh: 0415088501" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Program Studi <span class="req">*</span></label>
+                            <input type="text" id="prodiDosen" placeholder="Ketik nama Program Studi..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tahun Pelaksanaan <span class="req">*</span></label>
+                            <select id="tahunKegiatan" required>
+                                <option value="2026" selected>2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jenis Luaran / Kegiatan <span class="req">*</span></label>
+                            <select id="jenisLuaran" required>
+                                <option value="Penelitian">Penelitian</option>
+                                <option value="PkM">Pengabdian kepada Masyarakat (PkM)</option>
+                                <option value="Publikasi">Publikasi Ilmiah (Jurnal / Prosiding)</option>
+                                <option value="HKI">HKI / Paten / Hak Cipta</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Keterangan Tambahan / Peringkat / Sumber Dana</label>
+                            <input type="text" id="keteranganLuaran" placeholder="Contoh: Hibah Internal / SINTA 2 / No. Pencatatan HKI">
+                        </div>
+
+                        <div class="form-group col-span-2">
+                            <label>Judul Penelitian / PkM / Artikel Publikasi / HKI <span class="req">*</span></label>
+                            <input type="text" id="judulLuaran" placeholder="Tuliskan judul lengkap kegiatan atau luaran..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Anggota Tim Dosen (Opsional)</label>
+                            <input type="text" id="anggotaDosen" placeholder="Pisahkan dengan koma jika lebih dari satu">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tautan Bukti / Link Jurnal / Sertifikat (Opsional)</label>
+                            <input type="url" id="linkBukti" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                        <button type="reset" class="btn btn-outline">Reset Form</button>
+                        <button type="submit" class="btn btn-primary">Kirim &amp; Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 2: REKAP & CETAK LAPORAN -->
+        <section id="view-rekap" class="hidden">
+            <div class="stats-grid no-print">
+                <div class="stat-box blue">
+                    <div class="lbl">Penelitian</div>
+                    <div id="cnt-Penelitian" class="val">0</div>
+                </div>
+                <div class="stat-box emerald">
+                    <div class="lbl">Pengabdian (PkM)</div>
+                    <div id="cnt-PkM" class="val">0</div>
+                </div>
+                <div class="stat-box amber">
+                    <div class="lbl">Publikasi Ilmiah</div>
+                    <div id="cnt-Publikasi" class="val">0</div>
+                </div>
+                <div class="stat-box purple">
+                    <div class="lbl">HKI &amp; Paten</div>
+                    <div id="cnt-HKI" class="val">0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Rekapitulasi Data Kinerja Dosen LPPM</h2>
+                        <p id="subHeaderPrint">Universitas Raharja - Tahun 2026</p>
+                    </div>
+                    <div class="filter-controls no-print">
+                        <input type="text" id="cariData" placeholder="Cari nama dosen / prodi / judul..." oninput="renderRekap()">
+                        <select id="filterTahun" onchange="renderRekap()">
+                            <option value="ALL">Semua Tahun</option>
+                            <option value="2026" selected>2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                        </select>
+                        <select id="filterJenis" onchange="renderRekap()">
+                            <option value="ALL">Semua Jenis</option>
+                            <option value="Penelitian">Penelitian</option>
+                            <option value="PkM">PkM</option>
+                            <option value="Publikasi">Publikasi</option>
+                            <option value="HKI">HKI</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="no-print" style="margin-bottom: 16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button onclick="exportCSV()" class="btn btn-outline">&#8681; Unduh Excel (CSV)</button>
+                        <button onclick="window.print()" class="btn btn-emerald">&#128424; Cetak Laporan / PDF</button>
+                    </div>
+                    <button onclick="hapusSemuaData()" class="btn btn-outline" style="color:var(--danger); border-color:#fecaca; font-size:0.78rem;">Kosongkan Data</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:40px; text-align:center;">No</th>
+                                <th>Nama Dosen &amp; NIDN</th>
+                                <th>Program Studi</th>
+                                <th>Jenis</th>
+                                <th>Judul Kegiatan / Luaran</th>
+                                <th>Keterangan &amp; Bukti</th>
+                                <th class="no-print" style="text-align:center;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelRekapBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'lppm_mandiri_dosen_v2';
+
+        let records = [];
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            records = saved ? JSON.parse(saved) : [];
+        } catch (e) {
+            records = [];
+        }
+
+        function saveRecords() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            } catch (e) {}
+        }
+
+        function switchView(view) {
+            document.getElementById('view-input').classList.toggle('hidden', view !== 'input');
+            document.getElementById('view-rekap').classList.toggle('hidden', view !== 'rekap');
+            document.getElementById('btn-tab-input').classList.toggle('active', view === 'input');
+            document.getElementById('btn-tab-rekap').classList.toggle('active', view === 'rekap');
+
+            if (view === 'rekap') {
+                renderRekap();
+            }
+        }
+
+        function submitKinerja(e) {
+            e.preventDefault();
+
+            const item = {
+                id: Date.now(),
+                nama: document.getElementById('namaDosen').value.trim(),
+                nidn: document.getElementById('nidnDosen').value.trim(),
+                prodi: document.getElementById('prodiDosen').value.trim(),
+                tahun: document.getElementById('tahunKegiatan').value,
+                jenis: document.getElementById('jenisLuaran').value,
+                keterangan: document.getElementById('keteranganLuaran').value.trim(),
+                judul: document.getElementById('judulLuaran').value.trim(),
+                anggota: document.getElementById('anggotaDosen').value.trim(),
+                link: document.getElementById('linkBukti').value.trim()
+            };
+
+            records.unshift(item);
+            saveRecords();
+
+            const lastNama = item.nama;
+            const lastNidn = item.nidn;
+            const lastProdi = item.prodi;
+
+            e.target.reset();
+            document.getElementById('namaDosen').value = lastNama;
+            document.getElementById('nidnDosen').value = lastNidn;
+            document.getElementById('prodiDosen').value = lastProdi;
+
+            const notif = document.getElementById('notifSukses');
+            notif.style.display = 'block';
+            setTimeout(() => { notif.style.display = 'none'; }, 4000);
+        }
+
+        function hapusItem(id) {
+            if (confirm('Hapus data ini?')) {
+                records = records.filter(r => r.id !== id);
+                saveRecords();
+                renderRekap();
+            }
+        }
+
+        function hapusSemuaData() {
+            if (records.length === 0) return;
+            if (confirm('Hapus seluruh data yang tersimpan di browser ini?')) {
+                records = [];
+                saveRecords();
+                renderRekap();
+            }
+        }
+
+        function getFilteredRecords() {
+            const q = document.getElementById('cariData').value.toLowerCase().trim();
+            const tahun = document.getElementById('filterTahun').value;
+            const jenis = document.getElementById('filterJenis').value;
+
+            return records.filter(r => {
+                const matchTahun = tahun === 'ALL' || r.tahun === tahun;
+                const matchJenis = jenis === 'ALL' || r.jenis === jenis;
+                const matchQuery = !q ||
+                    r.nama.toLowerCase().includes(q) ||
+                    r.nidn.toLowerCase().includes(q) ||
+                    r.prodi.toLowerCase().includes(q) ||
+                    r.judul.toLowerCase().includes(q) ||
+                    (r.anggota && r.anggota.toLowerCase().includes(q));
+                return matchTahun && matchJenis && matchQuery;
+            });
+        }
+
+        function renderRekap() {
+            const list = getFilteredRecords();
+            const tahunVal = document.getElementById('filterTahun').value;
+            document.getElementById('subHeaderPrint').innerText =
+                `Universitas Raharja - ${tahunVal === 'ALL' ? 'Semua Tahun' : 'Tahun Anggaran ' + tahunVal}`;
+
+            document.getElementById('cnt-Penelitian').innerText = list.filter(r => r.jenis === 'Penelitian').length;
+            document.getElementById('cnt-PkM').innerText = list.filter(r => r.jenis === 'PkM').length;
+            document.getElementById('cnt-Publikasi').innerText = list.filter(r => r.jenis === 'Publikasi').length;
+            document.getElementById('cnt-HKI').innerText = list.filter(r => r.jenis === 'HKI').length;
+
+            const tbody = document.getElementById('tabelRekapBody');
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:28px; color:#64748b;">Belum ada data yang diinput untuk filter ini.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = list.map((r, idx) => `
+                <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td>
+                        <strong>${r.nama}</strong><br>
+                        <span style="font-size:0.76rem; color:#64748b;">NIDN: ${r.nidn}</span>
+                    </td>
+                    <td>${r.prodi}</td>
+                    <td><span class="badge badge-${r.jenis}">${r.jenis}</span><br><span style="font-size:0.75rem; color:#64748b;">${r.tahun}</span></td>
+                    <td>
+                        <div style="font-weight:500;">${r.judul}</div>
+                        ${r.anggota ? `<div style="font-size:0.76rem; color:#64748b; margin-top:3px;">Anggota: ${r.anggota}</div>` : ''}
+                    </td>
+                    <td>
+                        <div>${r.keterangan || '-'}</div>
+                        ${r.link ? `<a href="${r.link}" target="_blank" rel="noopener" class="link-bukti no-print">Lihat Bukti &#8599;</a>` : ''}
+                    </td>
+                    <td class="no-print" style="text-align:center;">
+                        <button onclick="hapusItem(${r.id})" class="btn-danger-sm">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function exportCSV() {
+            const list = getFilteredRecords();
+            if (list.length === 0) {
+                alert('Tidak ada data untuk diekspor.');
+                return;
+            }
+            let csv = 'No,Nama Dosen,NIDN,Program Studi,Tahun,Jenis Luaran,Judul,Anggota Tim,Keterangan,Link Bukti\n';
+            list.forEach((r, idx) => {
+                csv += `${idx + 1},"${r.nama.replace(/"/g, '""')}","${r.nidn}","${r.prodi.replace(/"/g, '""')}","${r.tahun}","${r.jenis}","${r.judul.replace(/"/g, '""')}","${(r.anggota || '').replace(/"/g, '""')}","${(r.keterangan || '').replace(/"/g, '""')}","${r.link || ''}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_Kinerja_Dosen_LPPM.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
